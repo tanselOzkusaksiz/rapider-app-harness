@@ -194,6 +194,31 @@ class RapiderBridge {
           payload: data.payload
         });
       }
+
+      // 4. RAPIDER_PRIVATE_FILE_REQUEST: Resolves/downloads private S3 files for sandboxed iframes
+      else if (data.type === 'RAPIDER_PRIVATE_FILE_REQUEST') {
+        const { reqId, action, ref, fileName } = data;
+        try {
+          const downloadUrl = action === 'download'
+            ? await window.apiClient.downloadPrivateFile(ref, fileName)
+            : await window.apiClient.resolvePrivateFileUrl(ref);
+          if (event.source) {
+            event.source.postMessage({
+              type: 'RAPIDER_PRIVATE_FILE_RESPONSE',
+              reqId,
+              downloadUrl
+            }, '*');
+          }
+        } catch (err) {
+          if (event.source) {
+            event.source.postMessage({
+              type: 'RAPIDER_PRIVATE_FILE_RESPONSE',
+              reqId,
+              error: err.message || 'Failed to resolve private file.'
+            }, '*');
+          }
+        }
+      }
     });
   }
 

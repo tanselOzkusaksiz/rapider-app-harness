@@ -3216,4 +3216,44 @@ class RappiderHarness {
 // Instantiate on DOMContentLoaded
 document.addEventListener('DOMContentLoaded', () => {
   window.harness = new RappiderHarness();
+
+  // Global host-side private S3 file click & media resolver
+  document.addEventListener('click', (event) => {
+    const anchor = event.target?.closest?.('a[href], [data-rapider-private-file]');
+    if (!anchor || !window.apiClient?.parsePrivateFileRef) return;
+    const rawRef = anchor.getAttribute('data-rapider-private-file') || anchor.getAttribute('href') || '';
+    if (!window.apiClient.parsePrivateFileRef(rawRef)) return;
+    event.preventDefault();
+    event.stopPropagation();
+    window.apiClient.downloadPrivateFile(rawRef, anchor.getAttribute('download') || undefined).catch((err) => {
+      window.harness?.showToast({ type: 'error', message: err.message || 'Failed to download private file.' });
+    });
+  }, true);
+
+  const resolveHarnessPrivateMedia = () => {
+    if (!window.apiClient?.parsePrivateFileRef) return;
+    document.querySelectorAll('img[src], video[src], audio[src], source[src]').forEach((el) => {
+      const rawSrc = el.getAttribute('src');
+      if (!rawSrc || !window.apiClient.parsePrivateFileRef(rawSrc) || el.dataset.rapiderResolving === 'true') return;
+      el.dataset.rapiderResolving = 'true';
+      window.apiClient.resolvePrivateFileUrl(rawSrc)
+        .then((signedUrl) => {
+          if (signedUrl && el.src !== signedUrl) el.src = signedUrl;
+        })
+        .catch(() => {})
+        .finally(() => {
+          delete el.dataset.rapiderResolving;
+        });
+    });
+  };
+
+  resolveHarnessPrivateMedia();
+  if (typeof MutationObserver !== 'undefined' && document.body) {
+    new MutationObserver(() => resolveHarnessPrivateMedia()).observe(document.body, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['src']
+    });
+  }
 });

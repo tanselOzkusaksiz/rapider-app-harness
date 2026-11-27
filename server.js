@@ -1305,6 +1305,46 @@ ${themeCss}
       };
       window.rapiderApi.showConfirmModal = window.showConfirmModal;
 
+      window.rapiderApi.isPrivateFileUrl = function(url) {
+        if (!url || typeof url !== 'string') return false;
+        let val = url.trim().replace(/^unsafe:/i, '');
+        if (window.location && window.location.origin && val.startsWith(window.location.origin + '/rapider-private-file/')) {
+          val = val.slice(window.location.origin.length);
+        }
+        return /^(?:rapider-private-file:\/\/|rapider-private-file:\/?|(?:\.?\/)?rapider-private-file\/)/i.test(val);
+      };
+
+      window.rapiderApi.resolvePrivateFileUrl = function(urlOrKey) {
+        if (!urlOrKey || typeof urlOrKey !== 'string') return Promise.reject(new Error('Private file reference is required.'));
+        window.__rapiderPrivateFileReqs = window.__rapiderPrivateFileReqs || {};
+        const reqId = 'rpf_' + Date.now() + '_' + Math.random().toString(36).slice(2, 9);
+        return new Promise((resolve, reject) => {
+          window.__rapiderPrivateFileReqs[reqId] = { resolve, reject };
+          window.parent.postMessage({
+            type: 'RAPIDER_PRIVATE_FILE_REQUEST',
+            reqId,
+            action: 'resolveUrl',
+            ref: urlOrKey.trim()
+          }, '*');
+        });
+      };
+
+      window.rapiderApi.downloadPrivateFile = function(urlOrKey, fileName) {
+        if (!urlOrKey || typeof urlOrKey !== 'string') return Promise.reject(new Error('Private file reference is required.'));
+        window.__rapiderPrivateFileReqs = window.__rapiderPrivateFileReqs || {};
+        const reqId = 'rpf_' + Date.now() + '_' + Math.random().toString(36).slice(2, 9);
+        return new Promise((resolve, reject) => {
+          window.__rapiderPrivateFileReqs[reqId] = { resolve, reject };
+          window.parent.postMessage({
+            type: 'RAPIDER_PRIVATE_FILE_REQUEST',
+            reqId,
+            action: 'download',
+            ref: urlOrKey.trim(),
+            fileName: fileName || undefined
+          }, '*');
+        });
+      };
+
       // Safe Interceptor: Block Native Browser Alert & Toastify Instead
       window.alert = function(message) {
         console.warn('[Rapider] Blocked native alert():', message);
@@ -1319,6 +1359,17 @@ ${themeCss}
       // Native Window Listeners
       window.addEventListener('message', function(event) {
         if (!event.data) return;
+
+        if (event.data.type === 'RAPIDER_PRIVATE_FILE_RESPONSE') {
+          const reqs = window.__rapiderPrivateFileReqs || {};
+          const pending = reqs[event.data.reqId];
+          if (pending) {
+            delete reqs[event.data.reqId];
+            if (event.data.error) pending.reject(new Error(event.data.error));
+            else pending.resolve(event.data.downloadUrl);
+          }
+          return;
+        }
 
         // Dark Mode Toggle from Harness
         if (event.data.type === 'TOGGLE_DARK_MODE') {
@@ -1383,6 +1434,14 @@ ${themeCss}
         if (!anchor) return;
         const href = anchor.getAttribute('href');
         if (!href) return;
+        if (window.rapiderApi && typeof window.rapiderApi.isPrivateFileUrl === 'function' && window.rapiderApi.isPrivateFileUrl(href)) {
+          e.preventDefault();
+          e.stopPropagation();
+          window.rapiderApi.downloadPrivateFile(href, anchor.getAttribute('download') || undefined).catch(err => {
+            console.error('[RapiderHarnessIframe] Failed to download private file:', err);
+          });
+          return;
+        }
         if (href.startsWith('http://') || href.startsWith('https://') || href.startsWith('mailto:') || href.startsWith('tel:') || href.startsWith('javascript:')) return;
         if (anchor.getAttribute('target') === '_blank') return;
 
@@ -1413,6 +1472,35 @@ ${themeCss}
           }, '*');
         }
       }, true);
+
+      // Auto-resolve <img src="rapider-private-file..."> elements inside iframe
+      (function() {
+        const resolveIframePrivateMedia = () => {
+          if (!window.rapiderApi || typeof window.rapiderApi.isPrivateFileUrl !== 'function') return;
+          document.querySelectorAll('img[src], video[src], audio[src], source[src]').forEach(el => {
+            const rawSrc = el.getAttribute('src');
+            if (!rawSrc || !window.rapiderApi.isPrivateFileUrl(rawSrc) || el.dataset.rapiderResolving === 'true') return;
+            el.dataset.rapiderResolving = 'true';
+            window.rapiderApi.resolvePrivateFileUrl(rawSrc)
+              .then(url => { if (url && el.src !== url) el.src = url; })
+              .catch(() => {})
+              .finally(() => { delete el.dataset.rapiderResolving; });
+          });
+        };
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', resolveIframePrivateMedia);
+        } else {
+          resolveIframePrivateMedia();
+        }
+        if (typeof MutationObserver !== 'undefined') {
+          new MutationObserver(() => resolveIframePrivateMedia()).observe(document.documentElement, {
+            childList: true,
+            subtree: true,
+            attributes: true,
+            attributeFilter: ['src']
+          });
+        }
+      })();
     </script>
   `;
 

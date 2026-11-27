@@ -469,6 +469,88 @@ class HarnessApiClient {
       throw err;
     }
   }
+
+  parsePrivateFileRef(raw) {
+    if (!raw || typeof raw !== 'string') return null;
+    let val = raw.trim().replace(/^unsafe:/i, '').trim();
+    const origin = window.location ? window.location.origin : '';
+    if (origin && val.startsWith(`${origin}/rapider-private-file/`)) {
+      val = val.slice(origin.length);
+    }
+    const match = val.match(/^(?:rapider-private-file:\/\/|rapider-private-file:\/?|(?:\.?\/)?rapider-private-file\/)(.+)$/i);
+    if (!match || !match[1]) return null;
+    let rest = match[1].trim().replace(/^s3:\/\/[^/]+\//i, '').split(/[?#]/)[0].replace(/^\/+/, '');
+    if (/%[0-9a-f]{2}/i.test(rest)) {
+      try { rest = decodeURIComponent(rest); } catch {}
+    }
+    if (!rest || rest.split('/').some((s) => s === '..' || s === '.')) return null;
+    const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(rest);
+    const lastSeg = rest.split('/').pop() || 'download';
+    const fileName = lastSeg.replace(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}_/i, '') || lastSeg;
+    return { keyOrId: rest, isProjectFileId: isUuid, fileName };
+  }
+
+  async resolvePrivateFileUrl(urlOrKey) {
+    const parsed = this.parsePrivateFileRef(urlOrKey);
+    const target = parsed ? parsed.keyOrId : String(urlOrKey || '').trim().replace(/^s3:\/\/[^/]+\//i, '').replace(/^\/+/, '');
+    if (!target) throw new Error('Private file reference is required.');
+    if (!parsed && /^(?:https?:|blob:|data:)/i.test(target)) return target;
+
+    this.privateFileUrlCache = this.privateFileUrlCache || new Map();
+    const cached = this.privateFileUrlCache.get(target);
+    if (cached && cached.expiresAt > Date.now()) {
+      return cached.url;
+    }
+
+    const isUuid = parsed
+      ? parsed.isProjectFileId
+      : /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(target);
+    const path = isUuid
+      ? `file-management/download-private-project-file-by-id/${encodeURIComponent(target)}`
+      : `file-management/private-download-url/${encodeURIComponent(target)}`;
+
+    const res = await this.proxyRequest('GET', path);
+    if (!res || !res.downloadUrl) {
+      throw new Error('Failed to resolve private file download URL.');
+    }
+    this.privateFileUrlCache.set(target, {
+      url: res.downloadUrl,
+      expiresAt: Date.now() + 10 * 60 * 1000
+    });
+    return res.downloadUrl;
+  }
+
+  async downloadPrivateFile(urlOrKey, preferredFileName) {
+    const parsed = this.parsePrivateFileRef(urlOrKey);
+    const fileName = (preferredFileName || parsed?.fileName || String(urlOrKey || '').split('/').pop()?.split(/[?#]/)[0] || 'download').trim();
+    const signedUrl = await this.resolvePrivateFileUrl(urlOrKey);
+    try {
+      const resp = await fetch(signedUrl);
+      if (resp.ok) {
+        const blob = await resp.blob();
+        const blobUrl = URL.createObjectURL(blob);
+        const anchor = document.createElement('a');
+        anchor.href = blobUrl;
+        anchor.download = fileName;
+        anchor.style.display = 'none';
+        document.body.appendChild(anchor);
+        anchor.click();
+        anchor.remove();
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+        return signedUrl;
+      }
+    } catch {}
+    const anchor = document.createElement('a');
+    anchor.href = signedUrl;
+    anchor.download = fileName;
+    anchor.target = '_blank';
+    anchor.rel = 'noopener noreferrer';
+    anchor.style.display = 'none';
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    return signedUrl;
+  }
 }
 
 // Attach to window
