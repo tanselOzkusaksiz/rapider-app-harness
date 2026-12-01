@@ -1307,11 +1307,11 @@ ${themeCss}
 
       window.rapiderApi.isPrivateFileUrl = function(url) {
         if (!url || typeof url !== 'string') return false;
-        let val = url.trim().replace(/^unsafe:/i, '');
+        let val = url.trim().replace(new RegExp('^unsafe:', 'i'), '');
         if (window.location && window.location.origin && val.startsWith(window.location.origin + '/rapider-private-file/')) {
           val = val.slice(window.location.origin.length);
         }
-        return /^(?:rapider-private-file:\/\/|rapider-private-file:\/?|(?:\.?\/)?rapider-private-file\/)/i.test(val);
+        return new RegExp('^(?:rapider-private-file://|rapider-private-file:/?|(?:\\\\.?/)?rapider-private-file/)', 'i').test(val);
       };
 
       window.rapiderApi.resolvePrivateFileUrl = function(urlOrKey) {
@@ -1416,7 +1416,7 @@ ${themeCss}
         
         if (hash) {
           const parts = hash.split('?');
-          const route = parts[0].replace(/\.html$/, '');
+          const route = parts[0].replace(/\\.html$/, '');
           const queryParams = {};
           if (parts[1]) {
             const sp = new URLSearchParams(parts[1]);
@@ -1456,7 +1456,7 @@ ${themeCss}
         else if (target.startsWith('/')) target = target.slice(1);
 
         const parts = target.split('?');
-        const route = parts[0].replace(/\.html$/, '');
+        const route = parts[0].replace(/\\.html$/, '');
         const queryParams = {};
         if (parts[1]) {
           const sp = new URLSearchParams(parts[1]);
