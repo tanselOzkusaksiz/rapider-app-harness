@@ -232,7 +232,14 @@ function auditHtmlPage(pagePath, appDir, manifest, pageSpec = null) {
         routeKey = routeKey.substring(1);
       }
 
-      if (routeKey && manifestRoutes.size > 0 && !manifestRoutes.has(routeKey)) {
+      const baseRouteKey = routeKey.split('/')[0];
+      if (
+        routeKey &&
+        manifestRoutes.size > 0 &&
+        !manifestRoutes.has(routeKey) &&
+        !manifestRoutes.has(baseRouteKey) &&
+        !manifestRoutes.has(`${baseRouteKey}/:id`)
+      ) {
         // Also check if it's an asset download link
         if (!routeKey.startsWith('assets/')) {
           warnings.push({
@@ -258,6 +265,23 @@ function auditHtmlPage(pagePath, appDir, manifest, pageSpec = null) {
       type: 'SCRIPT_HTML_URL_VIOLATION',
       message: `Page script constructs .html URLs (e.g. href="\${file}.html" or location.href="...html") or hardcoded CDN URLs, which resolve against <base href> and break the Rapider host wrapper. Enforce clean route paths (e.g. "/roster") and window.rapiderApi.navigate('/roster').`,
       snippet: 'Script .html navigation detected'
+    });
+  }
+
+  // STRICT RULE: Entity detail/edit/profile links MUST use path segments (#/<route>/<id> or navigate(['<route>', id])), NEVER ?id=<id>
+  const scriptWithoutLineComments = combinedScript
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/^\s*\/\/.*$/gm, '');
+  const queryParamEntityRouteRe = /(?:href\s*=\s*["'`]|rapiderApi\s*\.\s*navigate\s*\(\s*["'`]|(?:window\.)?location\.hash\s*=\s*["'`]|history\.replaceState\s*\([^;\n]*?["'`]|["'`]#\/(?:[a-z0-9_-]+|\$\{[^}]+\}))(?:#?\/?)(?:[a-z0-9_-]+|\$\{[^}]+\})?(?:\.html)?\?id=/i;
+  const entityLinkViolationMatch =
+    cleanMarkup.match(/href\s*=\s*["']#?\/?[a-z0-9_-]+\?id=[^"']*/i) ||
+    scriptWithoutLineComments.match(queryParamEntityRouteRe);
+  if (entityLinkViolationMatch) {
+    issues.push({
+      rule: 'Pass 01: Routing & Events',
+      type: 'QUERY_PARAM_ENTITY_ID_VIOLATION',
+      message: `Entity detail/edit/profile route uses query parameter "?id=" ("${entityLinkViolationMatch[0].slice(0, 90)}"), which fails in rapider-ui host routing. Canonical Rapider routes expect /:pageKey/:entityId path segments: use href="#/<route>/\${encodeURIComponent(id)}" or window.rapiderApi.navigate(['<route>', id]). Trailing secondary flags like ?tab=history go after the ID (#/profile/\${encodeURIComponent(id)}?tab=history).`,
+      snippet: entityLinkViolationMatch[0].slice(0, 120)
     });
   }
 
@@ -1269,6 +1293,36 @@ function auditHtmlPage(pagePath, appDir, manifest, pageSpec = null) {
         message: `Page binds [${Array.from(boundReadWriteModels).join(', ')}] but references only ${maxDomainFieldsMatched} domain-specific schema fields (minimum 3 required). Render real model attributes instead of generic placeholder fields.`
       });
     }
+  }
+
+  // Pass 21 Table Actions Check: ban standalone "View" buttons in tables
+  if (/<table\b/i.test(cleanMarkup)) {
+    const standaloneViewRegex = /(?:<button\b[^>]*>|<a\b[^>]*class=["'][^"']*\bbtn\b[^"']*["'][^>]*>)(?:\s*<i\b[^>]*><\/i>)?\s*(?:<span\b[^>]*>)?\s*View\s*(?:<\/span>)?\s*<\/(?:button|a)>/i;
+    const eyeViewBtnRegex = /<button\b[^>]*(?:title|aria-label)=["']View["'][^>]*>\s*<i\b[^>]*fa-eye/i;
+    const viewMatch = cleanMarkup.match(standaloneViewRegex) || rawHtml.match(standaloneViewRegex) || cleanMarkup.match(eyeViewBtnRegex) || rawHtml.match(eyeViewBtnRegex);
+    if (viewMatch) {
+      issues.push({
+        rule: 'Pass 21: Table Actions & Row Navigation Standard',
+        type: 'TABLE_STANDALONE_VIEW_BUTTON_VIOLATION',
+        message: 'Data table renders a standalone "View" action button. Remove standalone "View" buttons: make the primary entity name a clickable link, keep an icon + text "Edit" button, and an icon-only Delete button.',
+        snippet: viewMatch[0].slice(0, 120)
+      });
+    }
+  }
+
+  // Pass 22 UUID Leak Check: ban sliced UUID fragments or hardcoded seed UUIDs in rendered UI
+  const slicedUuidExprRegex = /\$\{[^}]*(?:Id|_id|\.id)\b[^}]*\.(?:slice|substring)\(\s*0\s*,\s*(?:6|8|12)\s*\)/;
+  const refUuidExprRegex = /\b(?:Application|Candidate|Requisition|Interview|Offer|Record)\s+ref\s*:\s*\$\{/i;
+  const rawSeedUuidInDomRegex = /00000000-[0-9a-f]{4}-[0-9a-f]{4}/i;
+  const slicedMatch = rawHtml.match(slicedUuidExprRegex) || rawHtml.match(refUuidExprRegex);
+  const seedDomMatch = cleanMarkup.match(rawSeedUuidInDomRegex);
+  if (slicedMatch || seedDomMatch) {
+    issues.push({
+      rule: 'Pass 22: Domain Fidelity & Anti-Boilerplate',
+      type: 'SLICED_UUID_DISPLAY_LEAK',
+      message: 'Page displays raw or truncated UUID fragments (e.g. `.slice(0, 8)` or `Application ref: ...`) in visible UI. Resolve foreign keys to human-readable business codes (`REQ-104`, `CAN-042`), names, or titles.',
+      snippet: (slicedMatch ? slicedMatch[0] : seedDomMatch[0]).slice(0, 120)
+    });
   }
 
   // Record structural fingerprint for cross-page anti-clone verification

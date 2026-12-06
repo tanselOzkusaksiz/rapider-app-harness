@@ -150,11 +150,55 @@ if (fs.existsSync(themeCssPath)) {
   cachedThemeCss = fs.readFileSync(themeCssPath, 'utf8');
 }
 
+const APP_THEME_ALIAS_MAP = {
+  'default': 'default',
+  'editorial': 'default',
+  'obsidian-compact': 'obsidian-compact',
+  'compact-black': 'obsidian-compact',
+  'compact-obsidian': 'obsidian-compact',
+  'obsidian': 'obsidian-compact',
+  'sapphire-trust': 'sapphire-trust',
+  'sapphire': 'sapphire-trust',
+  'sapphire-enterprise': 'sapphire-trust',
+  'nordic-cyan': 'nordic-cyan',
+  'nordic': 'nordic-cyan',
+  'cyan': 'nordic-cyan',
+  'nordic-compact': 'nordic-cyan',
+  'teal-horizon': 'teal-horizon',
+  'teal': 'teal-horizon',
+  'emerald-ledger': 'emerald-ledger',
+  'emerald': 'emerald-ledger',
+  'emerald-fintech': 'emerald-ledger',
+  'sage-botanical': 'sage-botanical',
+  'sage': 'sage-botanical',
+  'olive': 'sage-botanical',
+  'forest': 'sage-botanical',
+  'amber-gold': 'amber-gold',
+  'amber': 'amber-gold',
+  'gold': 'amber-gold',
+  'bronze': 'amber-gold',
+  'terracotta-warm': 'terracotta-warm',
+  'terracotta': 'terracotta-warm',
+  'warm-terracotta': 'terracotta-warm',
+  'crimson-rose': 'crimson-rose',
+  'crimson': 'crimson-rose',
+  'crimson-executive': 'crimson-rose',
+  'plum-berry': 'plum-berry',
+  'plum': 'plum-berry',
+  'magenta': 'plum-berry',
+  'fuchsia': 'plum-berry',
+  'graphite-minimal': 'graphite-minimal',
+  'graphite': 'graphite-minimal',
+  'zinc': 'graphite-minimal',
+  'mono': 'graphite-minimal',
+  'minimal': 'graphite-minimal'
+};
+
 function normalizeAppThemeKey(raw) {
   if (!raw || typeof raw !== 'string') return 'default';
   const cleaned = raw.trim().toLowerCase().replace(/^theme-/, '').replace(/\.css$/, '');
-  if (!cleaned || cleaned === 'default') return 'default';
-  if (cleaned === 'compact-black' || cleaned === 'compact-obsidian') return 'obsidian-compact';
+  if (!cleaned) return 'default';
+  if (APP_THEME_ALIAS_MAP[cleaned]) return APP_THEME_ALIAS_MAP[cleaned];
   return cleaned.replace(/[^a-z0-9-_]/g, '') || 'default';
 }
 
@@ -162,22 +206,123 @@ function readThemesCatalog(targetDir) {
   const defaultCatalog = [
     {
       key: 'default',
+      aliases: ['editorial'],
       name: 'Default (Editorial)',
       file: 'theme-default.css',
       primaryColor: '#6854df',
       heroSurfaceColor: '#252840',
-      density: 'spacious',
-      description: 'Spacious editorial layout with Indigo Violet (#6854df) primary actions and Midnight Obsidian (#252840) hero surfaces.'
+      density: 'comfortable',
+      description: 'Spacious editorial layout with Rapider brand primary (#6854df), #252840 hero cards, and 14px geometry.'
     },
     {
       key: 'obsidian-compact',
-      aliases: ['compact-black', 'compact-obsidian'],
+      aliases: ['compact-black', 'compact-obsidian', 'obsidian'],
       name: 'Obsidian Compact',
       file: 'theme-obsidian-compact.css',
       primaryColor: '#252840',
       heroSurfaceColor: '#16192b',
       density: 'compact',
-      description: 'High-density executive workspace with Midnight Obsidian (#252840) primary controls, tighter spacing, and crisp 8px geometry.'
+      description: 'High-density executive theme with #252840 Obsidian Slate primary, 8px architectural corners, and compact tables & KPIs.'
+    },
+    {
+      key: 'sapphire-trust',
+      aliases: ['sapphire', 'sapphire-enterprise'],
+      name: 'Sapphire Enterprise',
+      file: 'theme-sapphire-trust.css',
+      primaryColor: '#1d4ed8',
+      heroSurfaceColor: '#0f172a',
+      density: 'comfortable',
+      description: 'Enterprise Cobalt Sapphire (#1d4ed8) with Midnight Navy (#0f172a) hero cards and crisp 12px geometry.'
+    },
+    {
+      key: 'nordic-cyan',
+      aliases: ['nordic', 'cyan', 'nordic-compact'],
+      name: 'Nordic Cyan Compact',
+      file: 'theme-nordic-cyan.css',
+      primaryColor: '#0e7490',
+      heroSurfaceColor: '#111f28',
+      density: 'compact',
+      description: 'Ultra-crisp Scandinavian cyan (#0e7490) with Arctic Deep (#111f28) hero cards and tight 6px compact geometry.'
+    },
+    {
+      key: 'teal-horizon',
+      aliases: ['teal'],
+      name: 'Teal Horizon',
+      file: 'theme-teal-horizon.css',
+      primaryColor: '#0f766e',
+      heroSurfaceColor: '#112224',
+      density: 'comfortable',
+      description: 'Balanced Horizon Teal (#0f766e) with Abyssal Teal (#112224) hero cards and spacious 14px editorial layout.'
+    },
+    {
+      key: 'emerald-ledger',
+      aliases: ['emerald', 'emerald-fintech'],
+      name: 'Emerald FinTech',
+      file: 'theme-emerald-ledger.css',
+      primaryColor: '#047857',
+      heroSurfaceColor: '#062c22',
+      density: 'compact',
+      description: 'High-density financial workspace with Precision Emerald (#047857), Deep Pine (#062c22) hero cards, and 8px geometry.'
+    },
+    {
+      key: 'sage-botanical',
+      aliases: ['sage', 'olive', 'forest'],
+      name: 'Sage Botanical',
+      file: 'theme-sage-botanical.css',
+      primaryColor: '#3f6212',
+      heroSurfaceColor: '#1c2614',
+      density: 'comfortable',
+      description: 'Organic Olive Sage (#3f6212) with Deep Woodland (#1c2614) hero cards and soft-rounded 16px geometry.'
+    },
+    {
+      key: 'amber-gold',
+      aliases: ['amber', 'gold', 'bronze'],
+      name: 'Amber Gold Compact',
+      file: 'theme-amber-gold.css',
+      primaryColor: '#b45309',
+      heroSurfaceColor: '#271d12',
+      density: 'compact',
+      description: 'High-density warm bronze-amber (#b45309) with Espresso (#271d12) hero cards and compact 8px geometry.'
+    },
+    {
+      key: 'terracotta-warm',
+      aliases: ['terracotta', 'warm-terracotta'],
+      name: 'Warm Terracotta',
+      file: 'theme-terracotta-warm.css',
+      primaryColor: '#c2410c',
+      heroSurfaceColor: '#29201b',
+      density: 'comfortable',
+      description: 'Warm Editorial Terracotta (#c2410c) on alabaster paper with Roasted Espresso (#29201b) hero cards and 16px radii.'
+    },
+    {
+      key: 'crimson-rose',
+      aliases: ['crimson', 'crimson-executive'],
+      name: 'Crimson Executive',
+      file: 'theme-crimson-rose.css',
+      primaryColor: '#be123c',
+      heroSurfaceColor: '#261420',
+      density: 'comfortable',
+      description: 'Executive Crimson (#be123c) with Deep Bordeaux (#261420) hero cards and balanced 14px editorial spacing.'
+    },
+    {
+      key: 'plum-berry',
+      aliases: ['plum', 'magenta', 'fuchsia'],
+      name: 'Plum Berry',
+      file: 'theme-plum-berry.css',
+      primaryColor: '#a21caf',
+      heroSurfaceColor: '#27132c',
+      density: 'comfortable',
+      description: 'Expressive Berry Plum (#a21caf) with Deep Aubergine (#27132c) hero cards and 14px editorial geometry.'
+    },
+    {
+      key: 'graphite-minimal',
+      aliases: ['graphite', 'zinc', 'mono', 'minimal'],
+      name: 'Graphite Minimal',
+      file: 'theme-graphite-minimal.css',
+      primaryColor: '#52525b',
+      heroSurfaceColor: '#18181b',
+      density: 'compact',
+      description: 'Monochrome architectural minimalism (#52525b) with Deep Carbon (#18181b) hero cards and ultra-crisp 6px geometry.'
     }
   ];
 
@@ -287,14 +432,20 @@ app.get('/api/apps', (req, res) => {
               seenFolders.add(entry.name);
               try {
                 const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+                const hasSgManifest = fs.existsSync(path.join(appDir, 'screen-guide.manifest.json'));
                 apps.push({
+                  id: manifest.id || manifest.applicationDefinitionId || '',
+                  applicationDefinitionId: manifest.applicationDefinitionId || manifest.id || '',
                   folderName: entry.name,
                   absolutePath: appDir,
                   name: manifest.name || entry.name,
                   key: manifest.key || entry.name,
+                  domainKey: manifest.domainKey || '',
                   description: manifest.description || '',
                   iconUrl: manifest.iconUrl || manifest.icon || 'fas fa-cubes',
                   tags: manifest.tags || [],
+                  githubRepo: manifest.githubRepo || null,
+                  hasScreenGuideManifest: hasSgManifest,
                   webPagesCount: (manifest.webPages || manifest.uiPageImplementationPlan || manifest.pages || []).length
                 });
               } catch (err) {
@@ -1154,6 +1305,46 @@ ${themeCss}
       };
       window.rapiderApi.showConfirmModal = window.showConfirmModal;
 
+      window.rapiderApi.isPrivateFileUrl = function(url) {
+        if (!url || typeof url !== 'string') return false;
+        let val = url.trim().replace(new RegExp('^unsafe:', 'i'), '');
+        if (window.location && window.location.origin && val.startsWith(window.location.origin + '/rapider-private-file/')) {
+          val = val.slice(window.location.origin.length);
+        }
+        return new RegExp('^(?:rapider-private-file://|rapider-private-file:/?|(?:\\\\.?/)?rapider-private-file/)', 'i').test(val);
+      };
+
+      window.rapiderApi.resolvePrivateFileUrl = function(urlOrKey) {
+        if (!urlOrKey || typeof urlOrKey !== 'string') return Promise.reject(new Error('Private file reference is required.'));
+        window.__rapiderPrivateFileReqs = window.__rapiderPrivateFileReqs || {};
+        const reqId = 'rpf_' + Date.now() + '_' + Math.random().toString(36).slice(2, 9);
+        return new Promise((resolve, reject) => {
+          window.__rapiderPrivateFileReqs[reqId] = { resolve, reject };
+          window.parent.postMessage({
+            type: 'RAPIDER_PRIVATE_FILE_REQUEST',
+            reqId,
+            action: 'resolveUrl',
+            ref: urlOrKey.trim()
+          }, '*');
+        });
+      };
+
+      window.rapiderApi.downloadPrivateFile = function(urlOrKey, fileName) {
+        if (!urlOrKey || typeof urlOrKey !== 'string') return Promise.reject(new Error('Private file reference is required.'));
+        window.__rapiderPrivateFileReqs = window.__rapiderPrivateFileReqs || {};
+        const reqId = 'rpf_' + Date.now() + '_' + Math.random().toString(36).slice(2, 9);
+        return new Promise((resolve, reject) => {
+          window.__rapiderPrivateFileReqs[reqId] = { resolve, reject };
+          window.parent.postMessage({
+            type: 'RAPIDER_PRIVATE_FILE_REQUEST',
+            reqId,
+            action: 'download',
+            ref: urlOrKey.trim(),
+            fileName: fileName || undefined
+          }, '*');
+        });
+      };
+
       // Safe Interceptor: Block Native Browser Alert & Toastify Instead
       window.alert = function(message) {
         console.warn('[Rapider] Blocked native alert():', message);
@@ -1168,6 +1359,17 @@ ${themeCss}
       // Native Window Listeners
       window.addEventListener('message', function(event) {
         if (!event.data) return;
+
+        if (event.data.type === 'RAPIDER_PRIVATE_FILE_RESPONSE') {
+          const reqs = window.__rapiderPrivateFileReqs || {};
+          const pending = reqs[event.data.reqId];
+          if (pending) {
+            delete reqs[event.data.reqId];
+            if (event.data.error) pending.reject(new Error(event.data.error));
+            else pending.resolve(event.data.downloadUrl);
+          }
+          return;
+        }
 
         // Dark Mode Toggle from Harness
         if (event.data.type === 'TOGGLE_DARK_MODE') {
@@ -1214,7 +1416,7 @@ ${themeCss}
         
         if (hash) {
           const parts = hash.split('?');
-          const route = parts[0].replace(/\.html$/, '');
+          const route = parts[0].replace(/\\.html$/, '');
           const queryParams = {};
           if (parts[1]) {
             const sp = new URLSearchParams(parts[1]);
@@ -1232,6 +1434,14 @@ ${themeCss}
         if (!anchor) return;
         const href = anchor.getAttribute('href');
         if (!href) return;
+        if (window.rapiderApi && typeof window.rapiderApi.isPrivateFileUrl === 'function' && window.rapiderApi.isPrivateFileUrl(href)) {
+          e.preventDefault();
+          e.stopPropagation();
+          window.rapiderApi.downloadPrivateFile(href, anchor.getAttribute('download') || undefined).catch(err => {
+            console.error('[RapiderHarnessIframe] Failed to download private file:', err);
+          });
+          return;
+        }
         if (href.startsWith('http://') || href.startsWith('https://') || href.startsWith('mailto:') || href.startsWith('tel:') || href.startsWith('javascript:')) return;
         if (anchor.getAttribute('target') === '_blank') return;
 
@@ -1246,7 +1456,7 @@ ${themeCss}
         else if (target.startsWith('/')) target = target.slice(1);
 
         const parts = target.split('?');
-        const route = parts[0].replace(/\.html$/, '');
+        const route = parts[0].replace(/\\.html$/, '');
         const queryParams = {};
         if (parts[1]) {
           const sp = new URLSearchParams(parts[1]);
@@ -1262,6 +1472,35 @@ ${themeCss}
           }, '*');
         }
       }, true);
+
+      // Auto-resolve <img src="rapider-private-file..."> elements inside iframe
+      (function() {
+        const resolveIframePrivateMedia = () => {
+          if (!window.rapiderApi || typeof window.rapiderApi.isPrivateFileUrl !== 'function') return;
+          document.querySelectorAll('img[src], video[src], audio[src], source[src]').forEach(el => {
+            const rawSrc = el.getAttribute('src');
+            if (!rawSrc || !window.rapiderApi.isPrivateFileUrl(rawSrc) || el.dataset.rapiderResolving === 'true') return;
+            el.dataset.rapiderResolving = 'true';
+            window.rapiderApi.resolvePrivateFileUrl(rawSrc)
+              .then(url => { if (url && el.src !== url) el.src = url; })
+              .catch(() => {})
+              .finally(() => { delete el.dataset.rapiderResolving; });
+          });
+        };
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', resolveIframePrivateMedia);
+        } else {
+          resolveIframePrivateMedia();
+        }
+        if (typeof MutationObserver !== 'undefined') {
+          new MutationObserver(() => resolveIframePrivateMedia()).observe(document.documentElement, {
+            childList: true,
+            subtree: true,
+            attributes: true,
+            attributeFilter: ['src']
+          });
+        }
+      })();
     </script>
   `;
 
@@ -1425,6 +1664,45 @@ app.get('/api/config', (req, res) => {
   });
 });
 
+// ==========================================================================
+// SCREEN GUIDE HARNESS ROUTES & STATIC MOUNTS
+// (Primary route: /screen-guide, API: /api/screen-guide & /api/screen-guides)
+// ==========================================================================
+const { createScreenGuidesRouter, DEFAULT_GUIDES_DIR, DEFAULT_MANUAL_DIR } = require('./screen-guides-router');
+const guidesDirArg = getArg('guides-dir', null);
+const manualDirArg = getArg('manual-dir', null);
+const manifestArg = getArg('manifest', process.env.SCREEN_GUIDE_MANIFEST || null);
+const resolvedManifestArgPath = manifestArg ? path.resolve(__dirname, manifestArg) : null;
+const priorityGuideAppDir = resolvedManifestArgPath
+  ? path.dirname(resolvedManifestArgPath)
+  : ((defaultAppArg || process.env.SCREEN_GUIDE_APP_DIR) ? resolveAppDir(defaultAppArg || process.env.SCREEN_GUIDE_APP_DIR) : null);
+const screenGuidesRouter = createScreenGuidesRouter(guidesDirArg, manualDirArg, {
+  defaultAppDir: priorityGuideAppDir,
+  manifestPath: resolvedManifestArgPath
+});
+app.use(['/api/screen-guide', '/api/screen-guides'], screenGuidesRouter);
+
+// Screen Guide harness routes (/screen-guide is canonical; /slideshow and /screen-guides supported)
+app.get(['/screen-guide', '/slideshow', '/screen-guides', '/guides'], (req, res) => {
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+  res.sendFile(path.join(__dirname, 'public/slideshow.html'));
+});
+
+// Scoped static paths for screen guide assets
+const priorityAppGuidesDir = priorityGuideAppDir
+  ? path.join(priorityGuideAppDir, 'documentation', 'screen_guides')
+  : null;
+const resolvedGuidesDir =
+  guidesDirArg ||
+  process.env.SCREEN_GUIDES_DIR ||
+  (priorityAppGuidesDir && fs.existsSync(priorityAppGuidesDir) ? priorityAppGuidesDir : DEFAULT_GUIDES_DIR);
+if (fs.existsSync(path.join(resolvedGuidesDir, 'images'))) {
+  app.use(['/screen-guide/images', '/screen-guides/images'], express.static(path.join(resolvedGuidesDir, 'images'), { maxAge: '1h' }));
+}
+if (fs.existsSync(path.join(resolvedGuidesDir, 'raw_captures'))) {
+  app.use(['/screen-guide/raw_captures', '/screen-guides/raw_captures'], express.static(path.join(resolvedGuidesDir, 'raw_captures'), { maxAge: '1h' }));
+}
+
 // Fallback to index.html for client-side routing
 app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, 'public/index.html'));
@@ -1435,6 +1713,7 @@ app.listen(PORT, () => {
   console.log('================================================================');
   console.log(`🚀 Rappider Application Test Harness is running!`);
   console.log(`📡 URL: http://localhost:${PORT}`);
+  console.log(`🖼️ Screen Guide Harness: http://localhost:${PORT}/screen-guide`);
   console.log(`🎯 Default App: ${DEFAULT_APP_DIR}`);
   console.log(`🔗 Target Backend: ${DEFAULT_BACKEND}`);
   console.log('================================================================');
