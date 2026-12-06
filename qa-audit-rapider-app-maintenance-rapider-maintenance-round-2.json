@@ -1,0 +1,240 @@
+{
+  "app": "rapider-app-maintenance-rapider-maintenance",
+  "appName": "Rapider Maintenance Management",
+  "round": "2",
+  "viewport": "1200x800",
+  "timestamp": "2026-10-31T23:04:01.525Z",
+  "pages": [
+    {
+      "id": "asset",
+      "title": "MILL-01 · Milling machine",
+      "route": "asset",
+      "file": "pages/asset.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-maintenance-rapider-maintenance/screenshots/asset.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 0,
+        "formCount": 1,
+        "hasDarkRules": true,
+        "dialogCount": 2
+      }
+    },
+    {
+      "id": "downtime",
+      "title": "Overview & Core Workspace",
+      "route": "downtime",
+      "file": "pages/downtime.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-maintenance-rapider-maintenance/screenshots/downtime.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 1,
+        "formCount": 2,
+        "hasDarkRules": true,
+        "dialogCount": 2
+      }
+    },
+    {
+      "id": "new-request",
+      "title": "Overview & Core Workspace",
+      "route": "new-request",
+      "file": "pages/new-request.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-maintenance-rapider-maintenance/screenshots/new-request.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 0,
+        "formCount": 2,
+        "hasDarkRules": true,
+        "dialogCount": 2
+      }
+    },
+    {
+      "id": "overview",
+      "title": "Overview & Core Workspace",
+      "route": "overview",
+      "file": "pages/overview.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-maintenance-rapider-maintenance/screenshots/overview.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 1,
+        "formCount": 1,
+        "hasDarkRules": true,
+        "dialogCount": 2
+      }
+    },
+    {
+      "id": "parts",
+      "title": "Overview & Core Workspace",
+      "route": "parts",
+      "file": "pages/parts.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-maintenance-rapider-maintenance/screenshots/parts.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 1,
+        "formCount": 1,
+        "hasDarkRules": true,
+        "dialogCount": 2
+      }
+    },
+    {
+      "id": "plan",
+      "title": "Operations & Execution",
+      "route": "plan",
+      "file": "pages/plan.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-maintenance-rapider-maintenance/screenshots/plan.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 0,
+        "formCount": 2,
+        "hasDarkRules": true,
+        "dialogCount": 2
+      }
+    },
+    {
+      "id": "reports",
+      "title": "Operations & Execution",
+      "route": "reports",
+      "file": "pages/reports.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-maintenance-rapider-maintenance/screenshots/reports.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 1,
+        "formCount": 1,
+        "hasDarkRules": true,
+        "dialogCount": 2
+      }
+    },
+    {
+      "id": "requests",
+      "title": "Operations & Execution",
+      "route": "requests",
+      "file": "pages/requests.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-maintenance-rapider-maintenance/screenshots/requests.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 1,
+        "formCount": 1,
+        "hasDarkRules": true,
+        "dialogCount": 2
+      }
+    },
+    {
+      "id": "schedule",
+      "title": "Management & Workflows",
+      "route": "schedule",
+      "file": "pages/schedule.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-maintenance-rapider-maintenance/screenshots/schedule.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 0,
+        "formCount": 1,
+        "hasDarkRules": true,
+        "dialogCount": 2
+      }
+    },
+    {
+      "id": "settings",
+      "title": "Management & Workflows",
+      "route": "settings",
+      "file": "pages/settings.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-maintenance-rapider-maintenance/screenshots/settings.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 0,
+        "formCount": 1,
+        "hasDarkRules": true,
+        "dialogCount": 2
+      }
+    },
+    {
+      "id": "work-order",
+      "title": "Management & Workflows",
+      "route": "work-order",
+      "file": "pages/work-order.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-maintenance-rapider-maintenance/screenshots/work-order.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 0,
+        "formCount": 2,
+        "hasDarkRules": true,
+        "dialogCount": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+{
+  "app": "rapider-app-personal-translate-rapider-personal-translation",
+  "appName": "Rapider Personal Translation",
+  "round": "2",
+  "viewport": "1200x800",
+  "timestamp": "2026-10-31T23:04:34.526Z",
+  "pages": [
+    {
+      "id": "home",
+      "title": "Overview & Core Workspace",
+      "route": "home",
+      "file": "pages/home/home.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-personal-translate-rapider-personal-translation/screenshots/home.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 0,
+        "formCount": 0,
+        "hasDarkRules": true,
+        "dialogCount": 1
+      }
+    },
+    {
+      "id": "conversation",
+      "title": "Overview & Core Workspace",
+      "route": "conversation",
+      "file": "pages/conversation/conversation.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-personal-translate-rapider-personal-translation/screenshots/conversation.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 0,
+        "formCount": 1,
+        "hasDarkRules": true,
+        "dialogCount": 1
+      }
+    },
+    {
+      "id": "image",
+      "title": "Overview & Core Workspace",
+      "route": "image",
+      "file": "pages/image/image.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-personal-translate-rapider-personal-translation/screenshots/image.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 0,
+        "formCount": 0,
+        "hasDarkRules": true,
+        "dialogCount": 1
+      }
+    },
+    {
+      "id": "documents",
+      "title": "Overview & Core Workspace",
+      "route": "documents",
+      "file": "pages/documents/documents.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-personal-translate-rapider-personal-translation/screenshots/documents.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 0,
+        "formCount": 1,
+        "hasDarkRules": true,
+        "dialogCount": 1
+      }
+    },
+    {
+      "id": "review",
+      "title": "Operations & Execution",
+      "route": "review",
+      "file": "pages/review/review.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-personal-translate-rapider-personal-translation/screenshots/review.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 0,
+        "formCount": 0,
+        "hasDarkRules": true,
+        "dialogCount": 1
+      }
+    },
+    {
+      "id": "notebooks",
+      "title": "Operations & Execution",
+      "route": "notebooks",
+      "file": "pages/notebooks/notebooks.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-personal-translate-rapider-personal-translation/screenshots/notebooks.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 0,
+        "formCount": 0,
+        "hasDarkRules": true,
+        "dialogCount": 1
+      }
+    },
+    {
+      "id": "saved",
+      "title": "Operations & Execution",
+      "route": "saved",
+      "file": "pages/saved/saved.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-personal-translate-rapider-personal-translation/screenshots/saved.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 0,
+        "formCount": 0,
+        "hasDarkRules": true,
+        "dialogCount": 1
+      }
+    },
+    {
+      "id": "glossary",
+      "title": "Management & Workflows",
+      "route": "glossary",
+      "file": "pages/glossary/glossary.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-personal-translate-rapider-personal-translation/screenshots/glossary.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 1,
+        "formCount": 1,
+        "hasDarkRules": true,
+        "dialogCount": 1
+      }
+    },
+    {
+      "id": "jobs",
+      "title": "Management & Workflows",
+      "route": "jobs",
+      "file": "pages/jobs/jobs.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-personal-translate-rapider-personal-translation/screenshots/jobs.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 0,
+        "formCount": 1,
+        "hasDarkRules": true,
+        "dialogCount": 1
+      }
+    },
+    {
+      "id": "preferences",
+      "title": "Management & Workflows",
+      "route": "preferences",
+      "file": "pages/preferences/preferences.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-personal-translate-rapider-personal-translation/screenshots/preferences.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 0,
+        "formCount": 1,
+        "hasDarkRules": true,
+        "dialogCount": 1
+      }
+    }
+  ]
+}

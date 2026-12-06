@@ -6,7 +6,7 @@
 
 class HarnessApiClient {
   constructor() {
-    this.backendUrl = 'http://localhost:8081';
+    this.backendUrl = '';
     this.token = null;
     this.projectId = null;
     this.projectApiUrl = null;
@@ -50,11 +50,18 @@ class HarnessApiClient {
       const stored = localStorage.getItem('rappider_harness_session');
       if (stored) {
         const session = JSON.parse(stored);
-        this.backendUrl = session.backendUrl || 'http://localhost:8081';
+        this.backendUrl = session.backendUrl === 'http://localhost:8081' ? '' : (session.backendUrl || '');
         this.token = session.token || null;
         this.projectId = session.projectId || null;
         this.projectApiUrl = session.projectApiUrl || null;
         this.user = session.user || null;
+
+        if (this.token) {
+          const payload = this.decodeJwtPayload(this.token);
+          if (payload && payload.exp && payload.exp * 1000 < Date.now()) {
+            this.clearSession();
+          }
+        }
       }
     } catch (e) {
       console.warn('Failed to parse stored harness session:', e);
@@ -70,7 +77,29 @@ class HarnessApiClient {
   }
 
   isAuthenticated() {
-    return !!this.token && !!this.projectId;
+    if (!this.token || !this.projectId) return false;
+    const payload = this.decodeJwtPayload(this.token);
+    if (payload && payload.exp && payload.exp * 1000 < Date.now()) {
+      this.clearSession();
+      return false;
+    }
+    return true;
+  }
+
+  /**
+   * Helper to decode JWT token payload safely
+   */
+  decodeJwtPayload(token) {
+    try {
+      if (!token || typeof token !== 'string') return null;
+      const parts = token.split('.');
+      if (parts.length !== 3) return null;
+      const payloadBase64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+      const json = decodeURIComponent(atob(payloadBase64).split('').map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join(''));
+      return JSON.parse(json);
+    } catch (e) {
+      return null;
+    }
   }
 
   /**
@@ -100,14 +129,28 @@ class HarnessApiClient {
       this.token = data.authenticationToken;
       this.user = { username, loginDate: data.loginDate };
 
-      // After login, fetch projects to populate project selector
+      // Extract embedded project from token
+      const tokenPayload = this.decodeJwtPayload(this.token);
+      if (tokenPayload?.projectId) {
+        this.projectId = tokenPayload.projectId;
+      }
+
+      // 1. Fetch people associated with the user
+      const people = await this.fetchUserPeople();
+      if (people && people.length > 0) {
+        this.personId = people[0].id;
+        await this.changeActivePerson(this.personId);
+      }
+
+      // 2. Fetch projects to populate project selector
       await this.fetchUserProjects();
 
-      // If user has projects and none is selected, auto-select first
-      if (this.projects.length > 0 && !this.projectId) {
-        await this.changeActiveProject(this.projects[0].id);
-      } else if (this.projectId) {
-        await this.changeActiveProject(this.projectId);
+      // If user has a matching project in list, select it; otherwise select first
+      // Always call changeActiveProject so the token after changeActivePerson is project-scoped
+      if (this.projects.length > 0) {
+        const matchingProject = this.projects.find(p => p.id === this.projectId);
+        const targetProjectId = matchingProject ? matchingProject.id : this.projects[0].id;
+        await this.changeActiveProject(targetProjectId);
       }
 
       this.saveSession();
@@ -118,16 +161,58 @@ class HarnessApiClient {
     }
   }
 
+
+
   /**
-   * Directly set token & project ID (Manual/Quick mode)
+   * Fetch people for the current user
    */
-  async setDirectSession(token, projectId, backendUrl = this.backendUrl) {
-    this.backendUrl = backendUrl.replace(/\/$/, '');
-    this.token = token;
-    this.projectId = projectId;
-    this.user = { username: 'Direct Token User', loginDate: new Date() };
-    this.saveSession();
-    return { success: true };
+  async fetchUserPeople() {
+    if (!this.token) return [];
+
+    try {
+      const response = await fetch('/api/proxy/users/people', {
+        headers: {
+          'Authorization': this.token,
+          'x-target-backend-url': this.backendUrl
+        }
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+        return Array.isArray(data) ? data : (data.people || []);
+      }
+    } catch (e) {
+      console.warn('Failed to fetch people list:', e);
+    }
+    return [];
+  }
+
+  /**
+   * Switch active person context
+   */
+  async changeActivePerson(personId) {
+    if (!this.token) return;
+
+    try {
+      const response = await fetch('/api/proxy/users/change-active-person', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': this.token,
+          'x-target-backend-url': this.backendUrl
+        },
+        body: JSON.stringify({ personId })
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+        if (data.authenticationToken) {
+          this.token = data.authenticationToken;
+        }
+      }
+    } catch (e) {
+      console.warn('Failed to refresh token on active person switch:', e);
+    }
   }
 
   /**
@@ -137,9 +222,15 @@ class HarnessApiClient {
     if (!this.token) return [];
 
     try {
-      const response = await fetch('/api/proxy/projects', {
+      const filter = {
+        fields: { id: true, name: true },
+        order: ["createdDate DESC"],
+        limit: 10
+      };
+
+      const response = await fetch(`/api/proxy/projects?filter=${encodeURIComponent(JSON.stringify(filter))}`, {
         headers: {
-          'Authorization': `Bearer ${this.token}`,
+          'Authorization': this.token,
           'x-target-backend-url': this.backendUrl
         }
       });
@@ -156,6 +247,36 @@ class HarnessApiClient {
   }
 
   /**
+   * Search projects by name
+   */
+  async searchProjects(searchTerm) {
+    if (!this.token) return [];
+
+    try {
+      const filter = {
+        where: { name: { like: `.*${searchTerm}.*`, options: "i" } },
+        fields: { id: true, name: true },
+        order: ["createdDate DESC"],
+        limit: 20
+      };
+
+      const response = await fetch(`/api/proxy/projects?filter=${encodeURIComponent(JSON.stringify(filter))}`, {
+        headers: {
+          'Authorization': this.token,
+          'x-target-backend-url': this.backendUrl
+        }
+      });
+
+      if (response.ok) {
+        return await response.json();
+      }
+    } catch (e) {
+      console.warn('Failed to search projects:', e);
+    }
+    return [];
+  }
+
+  /**
    * Switch active project context and acquire project-scoped token
    */
   async changeActiveProject(projectId) {
@@ -167,7 +288,7 @@ class HarnessApiClient {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${this.token}`,
+          'Authorization': this.token,
           'x-target-backend-url': this.backendUrl
         },
         body: JSON.stringify({ projectId })
@@ -216,12 +337,14 @@ class HarnessApiClient {
         body = payload.body;
         break;
 
+      case 'update':
       case 'updateById':
         method = 'PATCH';
         path += `/${payload.id}`;
         body = payload.body;
         break;
 
+      case 'delete':
       case 'deleteById':
         method = 'DELETE';
         path += `/${payload.id}`;
@@ -233,6 +356,12 @@ class HarnessApiClient {
         if (payload.where) {
           path += `?where=${encodeURIComponent(JSON.stringify(payload.where))}`;
         }
+        break;
+
+      case 'startWorkflow':
+        method = 'POST';
+        path = `workflows/${encodeURIComponent(payload.entityName || dataTableName)}/start`;
+        body = payload.payload || payload.body || payload;
         break;
 
       default:
@@ -250,6 +379,11 @@ class HarnessApiClient {
    * Low-level raw API request routed through the proxy
    */
   async executeRawApiCall(method, relativePath, body = null, meta = {}) {
+    if (!this.isAuthenticated()) {
+      window.dispatchEvent(new CustomEvent('harness-require-login'));
+      throw new Error("Authentication required: Missing token or project ID.");
+    }
+
     const startTime = Date.now();
     const reqId = Math.random().toString(36).substr(2, 8);
     const cleanPath = relativePath.replace(/^\//, '');
@@ -278,7 +412,7 @@ class HarnessApiClient {
       };
 
       if (this.token) {
-        headers['Authorization'] = `Bearer ${this.token}`;
+        headers['Authorization'] = this.token;
       }
 
       const fetchOptions = {
@@ -305,8 +439,14 @@ class HarnessApiClient {
       }
 
       if (!response.ok) {
+        if (response.status === 401) {
+          this.clearSession();
+          window.dispatchEvent(new CustomEvent('harness-require-login'));
+        }
+
         const errorMsg = (responseData && typeof responseData === 'object' && (responseData.error?.message || responseData.message)) 
           || `HTTP ${response.status}: ${response.statusText}`;
+
         eventRecord.status = 'ERROR';
         eventRecord.error = errorMsg;
         eventRecord.response = responseData;
@@ -328,6 +468,88 @@ class HarnessApiClient {
       this.notifyApiEvent(eventRecord);
       throw err;
     }
+  }
+
+  parsePrivateFileRef(raw) {
+    if (!raw || typeof raw !== 'string') return null;
+    let val = raw.trim().replace(/^unsafe:/i, '').trim();
+    const origin = window.location ? window.location.origin : '';
+    if (origin && val.startsWith(`${origin}/rapider-private-file/`)) {
+      val = val.slice(origin.length);
+    }
+    const match = val.match(/^(?:rapider-private-file:\/\/|rapider-private-file:\/?|(?:\.?\/)?rapider-private-file\/)(.+)$/i);
+    if (!match || !match[1]) return null;
+    let rest = match[1].trim().replace(/^s3:\/\/[^/]+\//i, '').split(/[?#]/)[0].replace(/^\/+/, '');
+    if (/%[0-9a-f]{2}/i.test(rest)) {
+      try { rest = decodeURIComponent(rest); } catch {}
+    }
+    if (!rest || rest.split('/').some((s) => s === '..' || s === '.')) return null;
+    const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(rest);
+    const lastSeg = rest.split('/').pop() || 'download';
+    const fileName = lastSeg.replace(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}_/i, '') || lastSeg;
+    return { keyOrId: rest, isProjectFileId: isUuid, fileName };
+  }
+
+  async resolvePrivateFileUrl(urlOrKey) {
+    const parsed = this.parsePrivateFileRef(urlOrKey);
+    const target = parsed ? parsed.keyOrId : String(urlOrKey || '').trim().replace(/^s3:\/\/[^/]+\//i, '').replace(/^\/+/, '');
+    if (!target) throw new Error('Private file reference is required.');
+    if (!parsed && /^(?:https?:|blob:|data:)/i.test(target)) return target;
+
+    this.privateFileUrlCache = this.privateFileUrlCache || new Map();
+    const cached = this.privateFileUrlCache.get(target);
+    if (cached && cached.expiresAt > Date.now()) {
+      return cached.url;
+    }
+
+    const isUuid = parsed
+      ? parsed.isProjectFileId
+      : /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(target);
+    const path = isUuid
+      ? `file-management/download-private-project-file-by-id/${encodeURIComponent(target)}`
+      : `file-management/private-download-url/${encodeURIComponent(target)}`;
+
+    const res = await this.proxyRequest('GET', path);
+    if (!res || !res.downloadUrl) {
+      throw new Error('Failed to resolve private file download URL.');
+    }
+    this.privateFileUrlCache.set(target, {
+      url: res.downloadUrl,
+      expiresAt: Date.now() + 10 * 60 * 1000
+    });
+    return res.downloadUrl;
+  }
+
+  async downloadPrivateFile(urlOrKey, preferredFileName) {
+    const parsed = this.parsePrivateFileRef(urlOrKey);
+    const fileName = (preferredFileName || parsed?.fileName || String(urlOrKey || '').split('/').pop()?.split(/[?#]/)[0] || 'download').trim();
+    const signedUrl = await this.resolvePrivateFileUrl(urlOrKey);
+    try {
+      const resp = await fetch(signedUrl);
+      if (resp.ok) {
+        const blob = await resp.blob();
+        const blobUrl = URL.createObjectURL(blob);
+        const anchor = document.createElement('a');
+        anchor.href = blobUrl;
+        anchor.download = fileName;
+        anchor.style.display = 'none';
+        document.body.appendChild(anchor);
+        anchor.click();
+        anchor.remove();
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+        return signedUrl;
+      }
+    } catch {}
+    const anchor = document.createElement('a');
+    anchor.href = signedUrl;
+    anchor.download = fileName;
+    anchor.target = '_blank';
+    anchor.rel = 'noopener noreferrer';
+    anchor.style.display = 'none';
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    return signedUrl;
   }
 }
 

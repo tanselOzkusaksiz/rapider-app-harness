@@ -1,0 +1,219 @@
+{
+  "app": "rapider-app-personal-travel-rapider-personal-travel",
+  "appName": "Rapider Personal Travel",
+  "round": "2",
+  "viewport": "1200x800",
+  "timestamp": "2026-10-31T23:04:37.216Z",
+  "pages": [
+    {
+      "id": "home",
+      "title": "Overview & Core Workspace",
+      "route": "home",
+      "file": "pages/home/home.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-personal-travel-rapider-personal-travel/screenshots/home.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 0,
+        "formCount": 0,
+        "hasDarkRules": true,
+        "dialogCount": 1
+      }
+    },
+    {
+      "id": "trip-edit",
+      "title": "Trip details",
+      "route": "trip-edit",
+      "file": "pages/trip-edit/trip-edit.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-personal-travel-rapider-personal-travel/screenshots/trip-edit.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 0,
+        "formCount": 1,
+        "hasDarkRules": true,
+        "dialogCount": 1
+      }
+    },
+    {
+      "id": "itinerary",
+      "title": "Overview & Core Workspace",
+      "route": "itinerary",
+      "file": "pages/itinerary/itinerary.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-personal-travel-rapider-personal-travel/screenshots/itinerary.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 0,
+        "formCount": 0,
+        "hasDarkRules": true,
+        "dialogCount": 1
+      }
+    },
+    {
+      "id": "item-edit",
+      "title": "Itinerary editor",
+      "route": "item-edit",
+      "file": "pages/item-edit/item-edit.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-personal-travel-rapider-personal-travel/screenshots/item-edit.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 0,
+        "formCount": 1,
+        "hasDarkRules": true,
+        "dialogCount": 1
+      }
+    },
+    {
+      "id": "bookings",
+      "title": "Overview & Core Workspace",
+      "route": "bookings",
+      "file": "pages/bookings/bookings.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-personal-travel-rapider-personal-travel/screenshots/bookings.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 0,
+        "formCount": 0,
+        "hasDarkRules": true,
+        "dialogCount": 1
+      }
+    },
+    {
+      "id": "places",
+      "title": "Overview & Core Workspace",
+      "route": "places",
+      "file": "pages/places/places.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-personal-travel-rapider-personal-travel/screenshots/places.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 0,
+        "formCount": 0,
+        "hasDarkRules": true,
+        "dialogCount": 1
+      }
+    },
+    {
+      "id": "packing",
+      "title": "Operations & Execution",
+      "route": "packing",
+      "file": "pages/packing/packing.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-personal-travel-rapider-personal-travel/screenshots/packing.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 0,
+        "formCount": 0,
+        "hasDarkRules": true,
+        "dialogCount": 1
+      }
+    },
+    {
+      "id": "budget",
+      "title": "Operations & Execution",
+      "route": "budget",
+      "file": "pages/budget/budget.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-personal-travel-rapider-personal-travel/screenshots/budget.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 0,
+        "formCount": 0,
+        "hasDarkRules": true,
+        "dialogCount": 1
+      }
+    },
+    {
+      "id": "coach",
+      "title": "Operations & Execution",
+      "route": "coach",
+      "file": "pages/coach/coach.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-personal-travel-rapider-personal-travel/screenshots/coach.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 0,
+        "formCount": 1,
+        "hasDarkRules": true,
+        "dialogCount": 1
+      }
+    },
+    {
+      "id": "settings",
+      "title": "Operations & Execution",
+      "route": "settings",
+      "file": "pages/settings/settings.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-personal-travel-rapider-personal-travel/screenshots/settings.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 0,
+        "formCount": 0,
+        "hasDarkRules": true,
+        "dialogCount": 1
+      }
+    }
+  ]
+}

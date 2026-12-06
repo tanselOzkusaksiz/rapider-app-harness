@@ -1,0 +1,219 @@
+{
+  "app": "rapider-app-personal-fitness-rapider-personal-fitness-coach",
+  "appName": "Rapider Personal Fitness Coach",
+  "round": "2",
+  "viewport": "1200x800",
+  "timestamp": "2026-10-31T23:04:24.217Z",
+  "pages": [
+    {
+      "id": "home",
+      "title": "Overview & Core Workspace",
+      "route": "home",
+      "file": "pages/home/home.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-personal-fitness-rapider-personal-fitness-coach/screenshots/home.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 0,
+        "formCount": 0,
+        "hasDarkRules": true,
+        "dialogCount": 1
+      }
+    },
+    {
+      "id": "moves",
+      "title": "Overview & Core Workspace",
+      "route": "moves",
+      "file": "pages/moves/moves.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-personal-fitness-rapider-personal-fitness-coach/screenshots/moves.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 0,
+        "formCount": 0,
+        "hasDarkRules": true,
+        "dialogCount": 1
+      }
+    },
+    {
+      "id": "move",
+      "title": "Move Detail",
+      "route": "move",
+      "file": "pages/move/move.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-personal-fitness-rapider-personal-fitness-coach/screenshots/move.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 0,
+        "formCount": 0,
+        "hasDarkRules": true,
+        "dialogCount": 1
+      }
+    },
+    {
+      "id": "routines",
+      "title": "Overview & Core Workspace",
+      "route": "routines",
+      "file": "pages/routines/routines.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-personal-fitness-rapider-personal-fitness-coach/screenshots/routines.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 0,
+        "formCount": 0,
+        "hasDarkRules": true,
+        "dialogCount": 1
+      }
+    },
+    {
+      "id": "builder",
+      "title": "Operations & Execution",
+      "route": "builder",
+      "file": "pages/builder/builder.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-personal-fitness-rapider-personal-fitness-coach/screenshots/builder.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 0,
+        "formCount": 0,
+        "hasDarkRules": true,
+        "dialogCount": 1
+      }
+    },
+    {
+      "id": "schedule",
+      "title": "Operations & Execution",
+      "route": "schedule",
+      "file": "pages/schedule/schedule.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-personal-fitness-rapider-personal-fitness-coach/screenshots/schedule.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 0,
+        "formCount": 1,
+        "hasDarkRules": true,
+        "dialogCount": 1
+      }
+    },
+    {
+      "id": "workout",
+      "title": "Operations & Execution",
+      "route": "workout",
+      "file": "pages/workout/workout.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-personal-fitness-rapider-personal-fitness-coach/screenshots/workout.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 0,
+        "formCount": 0,
+        "hasDarkRules": true,
+        "dialogCount": 1
+      }
+    },
+    {
+      "id": "history",
+      "title": "Management & Workflows",
+      "route": "history",
+      "file": "pages/history/history.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-personal-fitness-rapider-personal-fitness-coach/screenshots/history.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 0,
+        "formCount": 0,
+        "hasDarkRules": true,
+        "dialogCount": 1
+      }
+    },
+    {
+      "id": "coach",
+      "title": "Management & Workflows",
+      "route": "coach",
+      "file": "pages/coach/coach.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-personal-fitness-rapider-personal-fitness-coach/screenshots/coach.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 0,
+        "formCount": 1,
+        "hasDarkRules": true,
+        "dialogCount": 1
+      }
+    },
+    {
+      "id": "settings",
+      "title": "Management & Workflows",
+      "route": "settings",
+      "file": "pages/settings/settings.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-personal-fitness-rapider-personal-fitness-coach/screenshots/settings.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 0,
+        "formCount": 1,
+        "hasDarkRules": true,
+        "dialogCount": 1
+      }
+    }
+  ]
+}

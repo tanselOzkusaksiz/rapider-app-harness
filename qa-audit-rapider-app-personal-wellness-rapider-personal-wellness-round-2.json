@@ -1,0 +1,198 @@
+{
+  "app": "rapider-app-personal-wellness-rapider-personal-wellness",
+  "appName": "Rapider Personal Wellness",
+  "round": "2",
+  "viewport": "1200x800",
+  "timestamp": "2026-10-31T23:04:41.469Z",
+  "pages": [
+    {
+      "id": "home",
+      "title": "Overview & Core Workspace",
+      "route": "home",
+      "file": "pages/home/home.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-personal-wellness-rapider-personal-wellness/screenshots/home.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 0,
+        "formCount": 0,
+        "hasDarkRules": true,
+        "dialogCount": 1
+      }
+    },
+    {
+      "id": "sleep",
+      "title": "Overview & Core Workspace",
+      "route": "sleep",
+      "file": "pages/sleep/sleep.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-personal-wellness-rapider-personal-wellness/screenshots/sleep.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 0,
+        "formCount": 0,
+        "hasDarkRules": true,
+        "dialogCount": 1
+      }
+    },
+    {
+      "id": "activity",
+      "title": "Overview & Core Workspace",
+      "route": "activity",
+      "file": "pages/activity/activity.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-personal-wellness-rapider-personal-wellness/screenshots/activity.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 0,
+        "formCount": 0,
+        "hasDarkRules": true,
+        "dialogCount": 1
+      }
+    },
+    {
+      "id": "heart",
+      "title": "Operations & Execution",
+      "route": "heart",
+      "file": "pages/heart/heart.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-personal-wellness-rapider-personal-wellness/screenshots/heart.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 0,
+        "formCount": 0,
+        "hasDarkRules": true,
+        "dialogCount": 1
+      }
+    },
+    {
+      "id": "metrics",
+      "title": "Operations & Execution",
+      "route": "metrics",
+      "file": "pages/metrics/metrics.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-personal-wellness-rapider-personal-wellness/screenshots/metrics.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 1,
+        "formCount": 0,
+        "hasDarkRules": true,
+        "dialogCount": 1
+      }
+    },
+    {
+      "id": "sources",
+      "title": "Operations & Execution",
+      "route": "sources",
+      "file": "pages/sources/sources.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-personal-wellness-rapider-personal-wellness/screenshots/sources.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 0,
+        "formCount": 2,
+        "hasDarkRules": true,
+        "dialogCount": 1
+      }
+    },
+    {
+      "id": "checkins",
+      "title": "Management & Workflows",
+      "route": "checkins",
+      "file": "pages/checkins/checkins.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-personal-wellness-rapider-personal-wellness/screenshots/checkins.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 0,
+        "formCount": 1,
+        "hasDarkRules": true,
+        "dialogCount": 1
+      }
+    },
+    {
+      "id": "insights",
+      "title": "Management & Workflows",
+      "route": "insights",
+      "file": "pages/insights/insights.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-personal-wellness-rapider-personal-wellness/screenshots/insights.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 0,
+        "formCount": 1,
+        "hasDarkRules": true,
+        "dialogCount": 1
+      }
+    },
+    {
+      "id": "privacy",
+      "title": "Management & Workflows",
+      "route": "privacy",
+      "file": "pages/privacy/privacy.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-personal-wellness-rapider-personal-wellness/screenshots/privacy.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 0,
+        "formCount": 1,
+        "hasDarkRules": true,
+        "dialogCount": 1
+      }
+    }
+  ]
+}

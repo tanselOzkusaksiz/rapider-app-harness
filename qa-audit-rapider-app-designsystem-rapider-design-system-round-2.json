@@ -1,0 +1,366 @@
+{
+  "app": "rapider-app-designsystem-rapider-design-system",
+  "appName": "Rapider Design System",
+  "round": "2",
+  "viewport": "1200x800",
+  "timestamp": "2026-10-31T23:03:07.940Z",
+  "pages": [
+    {
+      "id": "overview",
+      "title": "FOUNDATIONS",
+      "route": "overview",
+      "file": "pages/overview/overview.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-designsystem-rapider-design-system/screenshots/overview.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 1,
+        "formCount": 1,
+        "hasDarkRules": true,
+        "dialogCount": 0
+      }
+    },
+    {
+      "id": "tokens",
+      "title": "FOUNDATIONS",
+      "route": "tokens",
+      "file": "pages/tokens/tokens.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-designsystem-rapider-design-system/screenshots/tokens.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 1,
+        "formCount": 1,
+        "hasDarkRules": true,
+        "dialogCount": 0
+      }
+    },
+    {
+      "id": "components",
+      "title": "FOUNDATIONS",
+      "route": "components",
+      "file": "pages/components/components.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-designsystem-rapider-design-system/screenshots/components.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 2,
+        "formCount": 1,
+        "hasDarkRules": true,
+        "dialogCount": 0
+      }
+    },
+    {
+      "id": "page-samples",
+      "title": "PAGE BLUEPRINTS",
+      "route": "page-samples",
+      "file": "pages/page-samples/page-samples.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-designsystem-rapider-design-system/screenshots/page-samples.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 2,
+        "formCount": 1,
+        "hasDarkRules": true,
+        "dialogCount": 0
+      }
+    },
+    {
+      "id": "table-patterns",
+      "title": "PAGE BLUEPRINTS",
+      "route": "table-patterns",
+      "file": "pages/table-patterns/table-patterns.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-designsystem-rapider-design-system/screenshots/table-patterns.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 1,
+        "formCount": 1,
+        "hasDarkRules": true,
+        "dialogCount": 0
+      }
+    },
+    {
+      "id": "form-patterns",
+      "title": "PAGE BLUEPRINTS",
+      "route": "form-patterns",
+      "file": "pages/form-patterns/form-patterns.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-designsystem-rapider-design-system/screenshots/form-patterns.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 0,
+        "formCount": 2,
+        "hasDarkRules": true,
+        "dialogCount": 0
+      }
+    },
+    {
+      "id": "kanban-patterns",
+      "title": "PAGE BLUEPRINTS",
+      "route": "kanban-patterns",
+      "file": "pages/kanban-patterns/kanban-patterns.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-designsystem-rapider-design-system/screenshots/kanban-patterns.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 1,
+        "formCount": 1,
+        "hasDarkRules": true,
+        "dialogCount": 0
+      }
+    },
+    {
+      "id": "sdk-architecture",
+      "title": "STANDARDS & QA",
+      "route": "sdk-architecture",
+      "file": "pages/sdk-architecture/sdk-architecture.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-designsystem-rapider-design-system/screenshots/sdk-architecture.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 1,
+        "formCount": 0,
+        "hasDarkRules": true,
+        "dialogCount": 0
+      }
+    },
+    {
+      "id": "best-practices",
+      "title": "STANDARDS & QA",
+      "route": "best-practices",
+      "file": "pages/best-practices/best-practices.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-designsystem-rapider-design-system/screenshots/best-practices.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 1,
+        "formCount": 1,
+        "hasDarkRules": true,
+        "dialogCount": 0
+      }
+    },
+    {
+      "id": "builder-guide",
+      "title": "STANDARDS & QA",
+      "route": "builder-guide",
+      "file": "pages/builder-guide/builder-guide.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-designsystem-rapider-design-system/screenshots/builder-guide.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 1,
+        "formCount": 0,
+        "hasDarkRules": true,
+        "dialogCount": 0
+      }
+    },
+    {
+      "id": "component-detail",
+      "title": "FOUNDATIONS",
+      "route": "component-detail",
+      "file": "pages/component-detail/component-detail.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-designsystem-rapider-design-system/screenshots/component-detail.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 0,
+        "formCount": 1,
+        "hasDarkRules": true,
+        "dialogCount": 0
+      }
+    },
+    {
+      "id": "comp-buttons",
+      "title": "DESIGN ELEMENTS",
+      "route": "comp-buttons",
+      "file": "pages/comp-buttons/comp-buttons.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-designsystem-rapider-design-system/screenshots/comp-buttons.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 1,
+        "formCount": 0,
+        "hasDarkRules": true,
+        "dialogCount": 0
+      }
+    },
+    {
+      "id": "comp-typography",
+      "title": "DESIGN ELEMENTS",
+      "route": "comp-typography",
+      "file": "pages/comp-typography/comp-typography.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-designsystem-rapider-design-system/screenshots/comp-typography.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 1,
+        "formCount": 0,
+        "hasDarkRules": true,
+        "dialogCount": 0
+      }
+    },
+    {
+      "id": "comp-tags-badges",
+      "title": "DESIGN ELEMENTS",
+      "route": "comp-tags-badges",
+      "file": "pages/comp-tags-badges/comp-tags-badges.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-designsystem-rapider-design-system/screenshots/comp-tags-badges.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 1,
+        "formCount": 0,
+        "hasDarkRules": true,
+        "dialogCount": 0
+      }
+    },
+    {
+      "id": "comp-phone-inputs",
+      "title": "DESIGN ELEMENTS",
+      "route": "comp-phone-inputs",
+      "file": "pages/comp-phone-inputs/comp-phone-inputs.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-designsystem-rapider-design-system/screenshots/comp-phone-inputs.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 1,
+        "formCount": 0,
+        "hasDarkRules": true,
+        "dialogCount": 0
+      }
+    },
+    {
+      "id": "comp-cards-kpis",
+      "title": "DESIGN ELEMENTS",
+      "route": "comp-cards-kpis",
+      "file": "pages/comp-cards-kpis/comp-cards-kpis.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-designsystem-rapider-design-system/screenshots/comp-cards-kpis.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 0,
+        "formCount": 0,
+        "hasDarkRules": true,
+        "dialogCount": 0
+      }
+    },
+    {
+      "id": "comp-modals-drawers",
+      "title": "DESIGN ELEMENTS",
+      "route": "comp-modals-drawers",
+      "file": "pages/comp-modals-drawers/comp-modals-drawers.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-designsystem-rapider-design-system/screenshots/comp-modals-drawers.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 0,
+        "formCount": 0,
+        "hasDarkRules": true,
+        "dialogCount": 0
+      }
+    }
+  ]
+}

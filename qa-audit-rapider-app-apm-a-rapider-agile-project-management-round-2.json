@@ -1,0 +1,198 @@
+{
+  "app": "rapider-app-apm-a-rapider-agile-project-management",
+  "appName": "Rapider Projects",
+  "round": "2",
+  "viewport": "1200x800",
+  "timestamp": "2026-10-31T23:02:35.580Z",
+  "pages": [
+    {
+      "id": "dashboard",
+      "title": "Overview & Planning",
+      "route": "dashboard",
+      "file": "pages/dashboard.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-apm-a-rapider-agile-project-management/screenshots/dashboard.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 1,
+        "formCount": 1,
+        "hasDarkRules": true,
+        "dialogCount": 0
+      }
+    },
+    {
+      "id": "projects",
+      "title": "Overview & Planning",
+      "route": "projects",
+      "file": "pages/projects.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-apm-a-rapider-agile-project-management/screenshots/projects.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 1,
+        "formCount": 1,
+        "hasDarkRules": true,
+        "dialogCount": 0
+      }
+    },
+    {
+      "id": "epics",
+      "title": "Overview & Planning",
+      "route": "epics",
+      "file": "pages/epics.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-apm-a-rapider-agile-project-management/screenshots/epics.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 1,
+        "formCount": 1,
+        "hasDarkRules": true,
+        "dialogCount": 0
+      }
+    },
+    {
+      "id": "issues",
+      "title": "Execution & Team",
+      "route": "issues",
+      "file": "pages/issues.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-apm-a-rapider-agile-project-management/screenshots/issues.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 1,
+        "formCount": 1,
+        "hasDarkRules": true,
+        "dialogCount": 0
+      }
+    },
+    {
+      "id": "sprints",
+      "title": "Execution & Team",
+      "route": "sprints",
+      "file": "pages/sprints.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-apm-a-rapider-agile-project-management/screenshots/sprints.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 0,
+        "formCount": 2,
+        "hasDarkRules": true,
+        "dialogCount": 0
+      }
+    },
+    {
+      "id": "sprint-kanban",
+      "title": "Execution & Team",
+      "route": "sprint-kanban",
+      "file": "pages/sprint-kanban.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-apm-a-rapider-agile-project-management/screenshots/sprint-kanban.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 0,
+        "formCount": 0,
+        "hasDarkRules": true,
+        "dialogCount": 0
+      }
+    },
+    {
+      "id": "users",
+      "title": "Execution & Team",
+      "route": "users",
+      "file": "pages/users.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-apm-a-rapider-agile-project-management/screenshots/users.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 1,
+        "formCount": 1,
+        "hasDarkRules": true,
+        "dialogCount": 0
+      }
+    },
+    {
+      "id": "issue-detail",
+      "title": "Issue Detail",
+      "route": "issue-detail",
+      "file": "pages/issue-detail.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-apm-a-rapider-agile-project-management/screenshots/issue-detail.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 0,
+        "formCount": 0,
+        "hasDarkRules": true,
+        "dialogCount": 0
+      }
+    },
+    {
+      "id": "project-detail",
+      "title": "Project Detail",
+      "route": "project-detail",
+      "file": "pages/project-detail.html",
+      "screenshot": "/Users/tansel/Projects/rapider/_rapider-monorepo/rapider-apps/APPS/rapider-app-apm-a-rapider-agile-project-management/screenshots/project-detail.png",
+      "dimensions": "1200x800",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "metrics": {
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "innerHeight": 800,
+        "tableCount": 0,
+        "formCount": 0,
+        "hasDarkRules": true,
+        "dialogCount": 0
+      }
+    }
+  ]
+}

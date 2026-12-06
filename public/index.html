@@ -4,13 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Rappider App Harness | Local Test Runner</title>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
   
   <!-- FontAwesome & Material Icons -->
   <script src="https://kit.fontawesome.com/5b23df26dc.js" crossorigin="anonymous"></script>
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" crossorigin="anonymous">
   
   <!-- Harness Styling -->
-  <link rel="stylesheet" href="/css/harness.css">
+  <link rel="stylesheet" href="/css/harness.css?v=4">
 </head>
 <body class="dark-theme">
 
@@ -28,7 +29,6 @@
           <div>
             <div class="brand-title">Rappider Harness</div>
           </div>
-          <span class="brand-subtitle">LOCAL RUNNER</span>
         </div>
 
         <!-- App Switcher Dropdown -->
@@ -46,11 +46,7 @@
 
       <!-- Viewport Controls & Address Bar -->
       <div class="header-center">
-        <div class="url-bar">
-          <i class="fas fa-globe" style="font-size: 12px; opacity: 0.5;"></i>
-          <span class="host-pill">localhost:3300</span>
-          <span id="url-bar-text">/dashboard</span>
-        </div>
+
 
         <div class="viewport-controls">
           <button class="btn-icon btn-viewport active" data-mode="desktop" title="Desktop View (100%)">
@@ -71,10 +67,28 @@
           <i class="fas fa-redo-alt"></i>
         </button>
 
-        <div id="project-badge" class="project-badge" title="Click to manage backend connection">
-          <div id="project-status-dot" class="status-dot"></div>
-          <span id="project-name-text">Checking Connection...</span>
-          <i class="fas fa-chevron-down" style="font-size: 9px; opacity: 0.6;"></i>
+        <!-- Project Switcher Dropdown -->
+        <div class="app-selector-wrapper" id="project-selector-wrapper">
+          <button id="project-badge" class="project-badge" title="Click to manage backend connection">
+            <div id="project-status-dot" class="status-dot"></div>
+            <span id="project-name-text">Checking Connection...</span>
+            <i class="fas fa-chevron-down" style="font-size: 9px; opacity: 0.6; margin-left: 6px;"></i>
+          </button>
+          <div id="project-selector-menu" class="app-selector-menu" style="right: 0; left: auto; min-width: 250px;">
+            <!-- Project options injected dynamically -->
+          </div>
+        </div>
+
+        <!-- Application Theme Selector Dropdown -->
+        <div class="app-selector-wrapper" id="app-theme-selector-wrapper">
+          <button id="app-theme-selector-btn" class="app-selector-btn app-theme-selector-btn" title="Select Application Design Theme (Zero-HTML CSS Swap)">
+            <span id="app-theme-dot" class="app-theme-dot" style="background: #6854df;"></span>
+            <span id="app-theme-label">Default (Editorial)</span>
+            <i class="fas fa-chevron-down" style="font-size: 9px; opacity: 0.6;"></i>
+          </button>
+          <div id="app-theme-selector-menu" class="app-selector-menu app-theme-selector-menu" style="right: 0; left: auto; min-width: 280px;">
+            <!-- Application theme options injected dynamically -->
+          </div>
         </div>
 
         <button id="btn-toggle-theme" class="btn-icon" title="Toggle Light / Dark Mode">
@@ -83,6 +97,16 @@
 
         <button id="btn-toggle-devtools" class="btn-icon active" title="Toggle Developer API Inspector">
           <i class="fas fa-terminal"></i>
+        </button>
+
+        <button id="btn-toggle-e2e-drawer" class="btn-icon active" title="E2E Tests Panel (Rapider UI)" style="color: #2563eb; position: relative;">
+          <i class="fas fa-flask"></i>
+          <span id="e2e-header-badge" class="badge-count" style="display:none; position: absolute; top: -4px; right: -4px; font-size: 9px; padding: 1px 4px;">66</span>
+        </button>
+
+        <button id="btn-capture-store-images" class="btn-store-capture" title="Capture App Store Preview Images (6:4, 1200x800) & Upload to S3">
+          <i class="fas fa-camera"></i>
+          <span>Capture Store Images</span>
         </button>
 
         <button id="btn-open-auth" class="btn-primary">
@@ -123,6 +147,19 @@
         <!-- Sandboxed Page View -->
         <iframe id="sandbox-iframe" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals"></iframe>
 
+        <!-- Live E2E Fake Moving Cursor Overlay -->
+        <div id="e2e-fake-cursor" class="e2e-fake-cursor">
+          <div style="position: relative; width: 34px; height: 34px; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.45)); pointer-events: none;">
+            <div class="e2e-cursor-pulse"></div>
+            <svg class="e2e-cursor-arrow" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 3V22L11 16H18L5 3Z" fill="#2563eb" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+            </svg>
+            <div id="e2e-cursor-action-pill" class="e2e-cursor-pill">
+              <span id="e2e-cursor-pill-text">Testing</span>
+            </div>
+          </div>
+        </div>
+
         <!-- Loading Overlay -->
         <div id="iframe-loader">
           <div class="spinner"></div>
@@ -130,6 +167,111 @@
         </div>
       </div>
     </main>
+
+    <!-- ==========================================================================
+         E2E TESTS SLIDE-OUT DRAWER (UNIFIED WITH TABS)
+         ========================================================================== -->
+    <aside id="e2e-side-drawer" class="e2e-side-drawer">
+      <!-- Drawer Header -->
+      <div class="e2e-drawer-header">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <i class="fas fa-flask" style="color: #2563eb; font-size: 15px;"></i>
+          <span class="e2e-drawer-title">E2E Tests</span>
+          <span id="e2e-drawer-count-badge" class="badge-count" style="background: #2563eb; color: #fff; font-size: 10px; padding: 2px 7px; border-radius: 10px;">0</span>
+        </div>
+        <button id="btn-close-e2e-drawer" class="btn-icon" title="Close Panel" style="background: none; border: none; font-size: 15px; color: #64748b; cursor: pointer; padding: 4px 8px;">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <!-- Drawer Content -->
+      <div class="e2e-drawer-content">
+        <!-- Unified Engine Control Card -->
+        <div class="e2e-engine-card">
+          <div class="e2e-engine-row">
+            <div class="e2e-engine-title">
+              <span>Execution Engine</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <button id="btn-run-e2e-engine" class="e2e-run-btn">
+                <i class="fas fa-play" style="font-size: 10px;"></i>
+                <span>Run Tests</span>
+              </button>
+              <button id="btn-stop-e2e-engine" class="e2e-stop-btn" style="display: none;">
+                <i class="fas fa-stop" style="font-size: 10px;"></i>
+                <span>Stop</span>
+              </button>
+            </div>
+          </div>
+
+          <div style="margin-top: 10px; display: flex; flex-direction: column; gap: 8px;">
+            <select id="e2e-drawer-suite-select" style="width: 100%; font-size: 12px; padding: 6px 10px; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; color: #1e293b; cursor: pointer;">
+              <option value="">All Suites</option>
+            </select>
+            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: #64748b; padding: 0 2px;">
+              <label style="display: flex; align-items: center; gap: 6px; cursor: pointer; user-select: none;">
+                <input type="checkbox" id="e2e-drawer-active-only" style="cursor: pointer;">
+                <span>Active Page Only</span>
+              </label>
+              <label style="display: flex; align-items: center; gap: 6px; cursor: pointer; user-select: none;">
+                <input type="checkbox" id="e2e-drawer-mouse" checked style="cursor: pointer;">
+                <span><i class="fas fa-mouse-pointer" style="color: #0284c7;"></i> Moving Mouse & Pacing</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Progress / Stats Strip -->
+          <div id="e2e-drawer-progress-container" style="margin-top: 10px; padding-top: 8px; border-top: 1px solid #f1f5f9;">
+            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 11px; margin-bottom: 5px;">
+              <span id="e2e-drawer-status-text" style="color: #64748b; font-weight: 500;">Ready to execute</span>
+              <div id="e2e-drawer-badges"></div>
+            </div>
+            <div style="width: 100%; height: 4px; background: #e2e8f0; border-radius: 2px; overflow: hidden;">
+              <div id="e2e-drawer-progress-bar" style="width: 0%; height: 100%; background: #2563eb; transition: width 0.25s ease;"></div>
+            </div>
+          </div>
+
+          <!-- Navigation Tabs: Test Suites vs Current Execution -->
+          <div class="e2e-drawer-tabs-nav">
+            <button id="btn-tab-suites" class="e2e-drawer-tab-btn active" data-tab="suites">
+              <i class="fas fa-layer-group"></i> Test Suites <span id="e2e-tab-suites-count" class="badge-count">0</span>
+            </button>
+            <button id="btn-tab-execution" class="e2e-drawer-tab-btn" data-tab="execution">
+              <i class="fas fa-terminal"></i> Current Execution <span id="e2e-exec-live-badge" class="badge-count" style="display: none; background: #3b82f6; color: #fff;">LIVE</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Tab Pane 1: Test Suites -->
+        <div id="e2e-pane-suites" class="e2e-drawer-pane active">
+          <div class="e2e-suites-search">
+            <i class="fas fa-search" style="color: #94a3b8;"></i>
+            <input type="text" id="e2e-suites-search-input" placeholder="Filter suites by page or route...">
+          </div>
+          <div id="e2e-drawer-suites-list" class="e2e-suites-scroll-list">
+            <div style="text-align: center; color: #94a3b8; padding: 24px; font-size: 12px;">Loading test suites...</div>
+          </div>
+        </div>
+
+        <!-- Tab Pane 2: Current Execution Timeline -->
+        <div id="e2e-pane-execution" class="e2e-drawer-pane">
+          <div class="e2e-timeline-card" style="margin: 0; min-height: 0; height: 100%;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid #f1f5f9; flex-shrink: 0;">
+              <h4 class="e2e-timeline-heading" style="margin: 0;">
+                <i class="fas fa-terminal" style="color: #2563eb; font-size: 12px;"></i>
+                <span id="e2e-exec-suite-title">No Suite Running</span>
+              </h4>
+              <span id="e2e-exec-step-stats" style="font-size: 11px; color: #64748b;">Idle</span>
+            </div>
+            <div id="e2e-drawer-timeline" class="e2e-timeline-body">
+              <div id="e2e-drawer-empty" style="text-align: center; color: #94a3b8; padding: 30px 10px; font-style: italic; font-size: 13px;">
+                Select a suite and click Run to start execution with live moving cursor & visual pacing...
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
 
     <!-- ==========================================================================
          DEVTOOLS / API INSPECTOR DRAWER
@@ -148,6 +290,9 @@
           </button>
           <button class="dev-tab" data-target="tab-manifest">
             <i class="fas fa-file-code"></i> Manifest
+          </button>
+          <button class="dev-tab" data-target="tab-qa-audit">
+            <i class="fas fa-clipboard-check"></i> QA Passes & Audit <span id="qa-tab-badge" class="badge-count" style="display:none;">0</span>
           </button>
         </div>
         <div class="tabs-right" style="font-size: 11px; color: var(--text-muted);">
@@ -222,6 +367,41 @@
         <div id="tab-manifest" class="tab-pane" style="padding: 14px; background: var(--bg-elevated);">
           <pre id="manifest-json-pre" style="font-family: var(--font-mono); font-size: 11px; color: var(--text-main);"></pre>
         </div>
+
+        <!-- Tab 5: QA Passes & Audit -->
+        <div id="tab-qa-audit" class="tab-pane">
+          <div style="padding: 10px 16px; border-bottom: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; background: var(--bg-surface); gap: 12px; flex-wrap: wrap;">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <button id="btn-run-qa-audit" class="btn-primary" style="font-size: 12px; padding: 6px 14px; cursor: pointer;">
+                <i class="fas fa-play"></i> Run Deterministic QA Audit
+              </button>
+              <span id="qa-audit-summary-text" style="font-size: 12px; color: var(--text-secondary);">Audit all application pages against 20 QA passes</span>
+            </div>
+            <div id="qa-audit-badge-container"></div>
+          </div>
+          <table class="api-table">
+            <thead>
+              <tr>
+                <th style="width: 140px;">Route</th>
+                <th>Page Name</th>
+                <th style="width: 100px;">Status</th>
+                <th style="width: 80px;">Issues</th>
+                <th style="width: 80px;">Warnings</th>
+                <th style="width: 120px;">Buttons Wired</th>
+                <th>Audit Findings</th>
+              </tr>
+            </thead>
+            <tbody id="qa-audit-table-body">
+              <tr class="empty-row">
+                <td colspan="7" style="text-align: center; color: var(--text-muted); padding: 24px;">
+                  No audit results yet. Click "Run Deterministic QA Audit" to test all pages.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        </div>
       </div>
     </section>
 
@@ -260,6 +440,22 @@
     </div>
   </div>
 
+  <!-- Workspace Search Modal -->
+  <div id="workspace-search-modal" class="modal hidden">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title">Search Workspaces</h3>
+        <button class="btn-icon" onclick="window.harness.closeWorkspaceSearchModal()"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <input type="text" id="workspace-search-input" class="form-control" placeholder="Type workspace name..." />
+        </div>
+        <div id="workspace-search-results" class="workspace-search-results"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- JSON Detail Viewer Modal -->
   <div id="json-viewer-modal" class="json-viewer-modal">
     <div class="json-viewer-header">
@@ -285,11 +481,7 @@
         </button>
       </div>
 
-      <div class="auth-tabs">
-        <button class="auth-tab-btn active" data-target="auth-tab-credentials">Credentials Login</button>
-        <button class="auth-tab-btn" data-target="auth-tab-direct">Direct Token</button>
-        <button class="auth-tab-btn" data-target="auth-tab-mock">Mock Mode</button>
-      </div>
+
 
       <!-- Tab 1: Credentials Login -->
       <div id="auth-tab-credentials" class="auth-card-body auth-tab-content">
@@ -298,7 +490,12 @@
         <form id="auth-login-form" style="display: flex; flex-direction: column; gap: 14px;">
           <div class="form-group">
             <label for="auth-backend-url">Backend Server URL</label>
-            <input type="text" id="auth-backend-url" class="form-control" value="http://localhost:8081" required>
+            <input type="text" id="auth-backend-url" class="form-control" value="" placeholder="Optional. Defaults to Server Target Backend">
+          </div>
+
+          <div class="form-group">
+            <label for="auth-project-id">Active Project ID</label>
+            <input type="text" id="auth-project-id" class="form-control" placeholder="Optional. Defaults to first available project">
           </div>
 
           <div class="form-group">
@@ -324,47 +521,71 @@
         </form>
       </div>
 
-      <!-- Tab 2: Direct Token -->
-      <div id="auth-tab-direct" class="auth-card-body auth-tab-content" style="display: none;">
-        <form id="auth-direct-form" style="display: flex; flex-direction: column; gap: 14px;">
-          <div class="form-group">
-            <label for="auth-direct-backend">Backend Server URL</label>
-            <input type="text" id="auth-direct-backend" class="form-control" value="http://localhost:8081">
-          </div>
+    </div>
+  </div>
 
-          <div class="form-group">
-            <label for="auth-direct-project-id">Active Project ID</label>
-            <input type="text" id="auth-direct-project-id" class="form-control" placeholder="e.g. 2596cbc4-c2f5-4441-8b71-9a833735664e" required>
-          </div>
-
-          <div class="form-group">
-            <label for="auth-direct-token">Bearer Authentication Token</label>
-            <textarea id="auth-direct-token" class="form-control" rows="3" placeholder="eyJhbGciOiJIUzI1NiIsIn..." style="font-family: var(--font-mono); font-size: 11px;" required></textarea>
-          </div>
-
-          <button type="submit" class="btn-primary" style="justify-content: center; padding: 10px; margin-top: 6px;">
-            Save Direct Session
-          </button>
-        </form>
+  <!-- ==========================================================================
+       E2E REPORT PREVIEW MODAL
+       ========================================================================== -->
+  <div id="e2e-report-modal" class="hidden">
+    <div class="e2e-report-modal-card">
+      <div class="e2e-report-modal-header">
+        <div class="e2e-report-modal-title">
+          <i class="fas fa-file-alt" style="color: #2563eb; margin-right: 8px;"></i>
+          <span>E2E Test Report Preview</span>
+        </div>
+        <button id="e2e-report-modal-close" class="btn-icon" title="Close" style="background:none; border:none; color:#94a3b8; font-size:16px; cursor:pointer;">
+          <i class="fas fa-times"></i>
+        </button>
       </div>
+      <div class="e2e-report-modal-body">
+        <div id="e2e-report-markdown-view" class="markdown-body"></div>
+      </div>
+      <div class="e2e-report-modal-footer">
+        <button id="btn-modal-download-report" class="btn-e2e-action download-btn">
+          <i class="fas fa-download"></i> Download Report
+        </button>
+        <button id="btn-modal-close-report" class="btn-primary" style="padding: 6px 18px; font-weight: 600; color: #ffffff !important;">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
 
-      <!-- Tab 3: Mock Mode -->
-      <div id="auth-tab-mock" class="auth-card-body auth-tab-content" style="display: none; text-align: center;">
-        <i class="fas fa-vial" style="font-size: 32px; color: var(--warning); margin-bottom: 8px;"></i>
-        <h4 style="font-size: 15px; font-weight: 600;">Offline Mock Mode</h4>
-        <p style="font-size: 12px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 16px;">
-          Run and test the application UI with synthetic data without connecting to any live backend server.
-        </p>
-        <button id="btn-offline-mock" class="btn-primary" style="justify-content: center; background: var(--warning); color: #000; padding: 10px;">
-          Launch in Mock Mode
+  <!-- ==========================================================================
+       APP STORE IMAGES PREVIEW MODAL
+       ========================================================================== -->
+  <div id="store-images-modal" class="hidden">
+    <div class="store-images-modal-card">
+      <div class="store-images-modal-header">
+        <div class="store-images-modal-title">
+          <i class="fas fa-camera" style="color: #10b981; margin-right: 8px;"></i>
+          <span id="store-images-modal-heading">App Store Images (6:4 1200x800)</span>
+        </div>
+        <button id="store-images-modal-close" class="btn-icon" title="Close" style="background:none; border:none; color:#94a3b8; font-size:16px; cursor:pointer;">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="store-images-modal-body">
+        <div id="store-images-summary-banner" class="store-images-banner"></div>
+        <div id="store-images-gallery" class="store-images-gallery-grid"></div>
+      </div>
+      <div class="store-images-modal-footer">
+        <button id="btn-modal-copy-all-urls" class="btn-e2e-action view-btn">
+          <i class="fas fa-copy"></i> Copy CDN URLs
+        </button>
+        <button id="btn-modal-close-store-images" class="btn-primary" style="padding: 6px 18px; font-weight: 600; color: #ffffff !important;">
+          Done
         </button>
       </div>
     </div>
   </div>
 
   <!-- Client Application Scripts -->
+  <script src="/js/marked.min.js"></script>
+  <script src="/js/html2canvas.min.js"></script>
   <script src="/js/api-client.js"></script>
-  <script src="/js/rapider-bridge.js"></script>
-  <script src="/js/harness.js"></script>
+  <script src="/js/rapider-bridge.js?v=2"></script>
+  <script src="/js/harness.js?v=6"></script>
 </body>
 </html>
