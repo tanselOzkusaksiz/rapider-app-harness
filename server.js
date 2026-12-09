@@ -955,7 +955,7 @@ ${themeCss}
             const reqId = Math.random().toString(36).substr(2, 9);
             
             const handler = (event) => {
-              if (event.data && event.data.reqId === reqId) {
+              if (event.data && event.data.reqId === reqId && (event.data.type === 'RAPIDER_API_RESPONSE' || event.data.type === 'RAPIDER_API_ERROR')) {
                 window.removeEventListener('message', handler);
                 if (event.data.type === 'RAPIDER_API_RESPONSE') {
                   if (isMutation) {
